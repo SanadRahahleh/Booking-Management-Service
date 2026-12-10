@@ -100,7 +100,7 @@ async function checkApiStatus() {
         const res = await apiFetch('/Resources');
         if (res.ok) {
             const isHttps = API_BASE.startsWith('https');
-            updateApiStatusBadge(true, `API: Connected (${isHttps ? 'HTTPS 7098' : 'HTTP 5084'})`);
+            updateApiStatusBadge(true, IS_ONLINE_DEMO ? 'API: Connected (Render)' : `API: Connected (${isHttps ? 'HTTPS 7098' : 'HTTP 5084'})`);
         } else {
             updateApiStatusBadge(false, `API Error (${res.status})`);
         }
