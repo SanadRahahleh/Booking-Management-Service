@@ -10,8 +10,11 @@ namespace BookingManagementService.Tests;
 
 public class BookingConcurrencyTests
 {
-    private const string ConnectionString =
-        "Server=(localdb)\\MSSQLLocalDB;Database=BookingManagementDb;Trusted_Connection=True;TrustServerCertificate=True;";
+    // Uses SQL Server LocalDB on Windows by default. CI (or Docker users) can point
+    // the test at another SQL Server with the BOOKING_TEST_SQLSERVER env variable.
+    private static readonly string ConnectionString =
+        Environment.GetEnvironmentVariable("BOOKING_TEST_SQLSERVER")
+        ?? "Server=(localdb)\\MSSQLLocalDB;Database=BookingManagementDb;Trusted_Connection=True;TrustServerCertificate=True;";
 
     private AppDbContext CreateSqlServerDbContext()
     {
