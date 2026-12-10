@@ -16,8 +16,22 @@ if (string.IsNullOrWhiteSpace(connectionString))
         "See appsettings.example.json for examples.");
 }
 
+// Database provider: SQL Server by default. The free online demo uses SQLite
+// (Database:Provider = "Sqlite") so it can run without a paid database server.
+var databaseProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";
+var useSqlite = string.Equals(databaseProvider, "Sqlite", StringComparison.OrdinalIgnoreCase);
+
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(connectionString));
+{
+    if (useSqlite)
+    {
+        options.UseSqlite(connectionString);
+    }
+    else
+    {
+        options.UseSqlServer(connectionString);
+    }
+});
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
@@ -57,9 +71,19 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Database lifecycle: Apply pending migrations in Development without dropping existing data
-if (app.Environment.IsDevelopment())
+// Database lifecycle
+if (useSqlite)
 {
+    // Demo database: the EF Core migrations target SQL Server, so create the
+    // SQLite schema directly and add a little sample data.
+    using var scope = app.Services.CreateScope();
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await dbContext.Database.EnsureCreatedAsync();
+    await DemoDataSeeder.SeedAsync(dbContext);
+}
+else if (app.Environment.IsDevelopment())
+{
+    // Apply pending migrations in Development without dropping existing data
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     if (dbContext.Database.IsRelational())
@@ -82,5 +106,8 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Lightweight health check used by the hosting platform
+app.MapGet("/health", () => Results.Ok(new { status = "Healthy" }));
 
 app.Run();

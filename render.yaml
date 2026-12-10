@@ -1,0 +1,22 @@
+# Render Blueprint: free web service for the online demo of the API.
+# In Render: New + > Blueprint > pick this repository.
+services:
+  - type: web
+    name: booking-management-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      # Free demo database: SQLite file inside the container.
+      # It is reset whenever the free service restarts or redeploys.
+      - key: Database__Provider
+        value: Sqlite
+      - key: ConnectionStrings__DefaultConnection
+        value: Data Source=/tmp/booking-demo.db
+      # Allow the GitHub Pages dashboard to call the API
+      - key: Cors__AllowedOrigins__0
+        value: https://sanadrahahleh.github.io

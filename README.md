@@ -1,8 +1,12 @@
 # Booking Management Service
 
+[![CI](https://github.com/SanadRahahleh/Booking-Management-Service/actions/workflows/ci.yml/badge.svg)](https://github.com/SanadRahahleh/Booking-Management-Service/actions/workflows/ci.yml)
+
 A backend service built with **.NET 10** for managing bookings of shared resources such as meeting rooms, desks, and equipment.
 
-> **Project status: learning project, runs locally.** I built this to practise ASP.NET Core Web API, EF Core, SQL Server transactions and xUnit testing. The API is not hosted online. The dashboard published on GitHub Pages is the static frontend only: it talks to an API running on `localhost`, so it shows data only when you run the backend on your own machine (see [Getting Started](#-getting-started)).
+> **Project status: learning project.** I built this to practise ASP.NET Core Web API, EF Core, SQL Server transactions and xUnit testing.
+>
+> **Live demo:** [sanadrahahleh.github.io/Booking-Management-Service](https://sanadrahahleh.github.io/Booking-Management-Service/) (dashboard) talking to the API on Render's free tier. The first request after a quiet period can take up to a minute while the free service wakes up. The demo uses a SQLite database with sample data that resets on every restart; local development and the tests use SQL Server.
 
 The system provides RESTful APIs for managing users, resources, and bookings, featuring strict boundary validation, soft cancellation, high-efficiency indexing, and rigorous concurrency protection against double bookings.
 
@@ -318,13 +322,28 @@ OpenAPI documentation is available in development mode at `/openapi/v1.json`.
 ```bash
 dotnet test
 ```
-`BookingServiceTests` use the EF Core InMemory provider and need no database. `BookingConcurrencyTests` run against SQL Server LocalDB.
+`BookingServiceTests` use the EF Core InMemory provider and need no database. `BookingConcurrencyTests` run against SQL Server LocalDB by default; set `BOOKING_TEST_SQLSERVER` to use another SQL Server (for example the Docker container above).
 
 ### 5. Run the Frontend Dashboard
 Open [`frontend/index.html`](frontend/index.html) in your browser while the API is running. It connects to `https://localhost:7098/api` and falls back to `http://localhost:5084/api`.
 
 ### Database Diagram
 ![ER diagram](docs/erd.png)
+
+## ☁️ Online Demo Deployment (free)
+
+The API is deployed as a Docker web service on [Render](https://render.com)'s free plan using the [`render.yaml`](render.yaml) Blueprint:
+
+- `Dockerfile` builds and publishes the API (.NET 10) and listens on port 10000.
+- `Database__Provider=Sqlite` switches the demo to a SQLite file (`/tmp/booking-demo.db`). The schema is created on startup and a few sample resources and users are added. SQL Server stays the default everywhere else.
+- `Cors__AllowedOrigins__0=https://sanadrahahleh.github.io` lets the GitHub Pages dashboard call the API.
+- `/health` is used as the health check.
+
+To deploy your own copy: in Render choose **New + → Blueprint**, select this repository and confirm. The frontend picks the online API automatically when it is served from `github.io` (see `ONLINE_API_BASE` in `frontend/app.js`).
+
+## ✅ Continuous Integration
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request: it builds the solution and runs **all** tests, including the concurrency tests against a throwaway SQL Server 2022 container (`BOOKING_TEST_SQLSERVER`).
 
 ---
 
