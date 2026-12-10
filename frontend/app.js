@@ -9,7 +9,7 @@
 // -------------------------------------------------------------
 // Online demo (GitHub Pages) uses the API hosted on Render's free tier.
 // Running the page locally uses the API on localhost.
-const ONLINE_API_BASE = 'https://booking-management-api.onrender.com/api';
+const ONLINE_API_BASE = 'https://booking-management-api-q7y2.onrender.com/api';
 const IS_ONLINE_DEMO = window.location.hostname.endsWith('github.io');
 
 let API_BASE = IS_ONLINE_DEMO ? ONLINE_API_BASE : 'https://localhost:7098/api';
