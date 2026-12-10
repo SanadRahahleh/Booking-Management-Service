@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\OOKING MANAGEMENT SERVICE\Booking Management Service.csproj" />
+    <ProjectReference Include="..\BookingManagementService\BookingManagementService.csproj" />
   </ItemGroup>
 
 </Project>

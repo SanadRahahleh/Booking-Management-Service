@@ -2,7 +2,7 @@ using BookingManagementService.Data;
 using BookingManagementService.DTOs;
 using BookingManagementService.Models;
 using Microsoft.EntityFrameworkCore;
-using OOKING_MANAGEMENT_SERVICE.Interface;
+using BookingManagementService.Interfaces;
 
 namespace BookingManagementService.Services
 {

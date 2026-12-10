@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace OOKING_MANAGEMENT_SERVICE.Migrations
+namespace BookingManagementService.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20261012170415_InitialCreate")]

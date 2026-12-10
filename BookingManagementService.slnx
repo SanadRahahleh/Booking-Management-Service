@@ -1,4 +1,4 @@
 <Solution>
   <Project Path="BookingManagementService.Tests/BookingManagementService.Tests.csproj" />
-  <Project Path="OOKING MANAGEMENT SERVICE/Booking Management Service.csproj" />
+  <Project Path="BookingManagementService/BookingManagementService.csproj" />
 </Solution>

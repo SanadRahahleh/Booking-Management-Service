@@ -1,7 +1,7 @@
 using BookingManagementService.DTOs;
 using BookingManagementService.Models;
 
-namespace OOKING_MANAGEMENT_SERVICE.Interface
+namespace BookingManagementService.Interfaces
 {
     public interface IUserService
     {
