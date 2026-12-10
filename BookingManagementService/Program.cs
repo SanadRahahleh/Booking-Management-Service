@@ -2,7 +2,7 @@ using BookingManagementService.Data;
 using BookingManagementService.Middleware;
 using BookingManagementService.Services;
 using Microsoft.EntityFrameworkCore;
-using OOKING_MANAGEMENT_SERVICE.Interface;
+using BookingManagementService.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 

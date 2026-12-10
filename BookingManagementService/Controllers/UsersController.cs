@@ -1,8 +1,8 @@
 using BookingManagementService.DTOs;
 using Microsoft.AspNetCore.Mvc;
-using OOKING_MANAGEMENT_SERVICE.Interface;
+using BookingManagementService.Interfaces;
 
-namespace OOKING_MANAGEMENT_SERVICE.Controllers
+namespace BookingManagementService.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]

@@ -1,6 +1,6 @@
 using BookingManagementService.DTOs;
 
-namespace OOKING_MANAGEMENT_SERVICE.Interface;
+namespace BookingManagementService.Interfaces;
 
 public interface IBookingService
 {

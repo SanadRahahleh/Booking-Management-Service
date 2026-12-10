@@ -1,6 +1,8 @@
 # Booking Management Service
 
-A robust, production-grade backend service built with **.NET 10** for managing bookings of shared resources such as meeting rooms, desks, and equipment.
+A backend service built with **.NET 10** for managing bookings of shared resources such as meeting rooms, desks, and equipment.
+
+> **Project status: learning project, runs locally.** I built this to practise ASP.NET Core Web API, EF Core, SQL Server transactions and xUnit testing. The API is not hosted online. The dashboard published on GitHub Pages is the static frontend only: it talks to an API running on `localhost`, so it shows data only when you run the backend on your own machine (see [Getting Started](#-getting-started)).
 
 The system provides RESTful APIs for managing users, resources, and bookings, featuring strict boundary validation, soft cancellation, high-efficiency indexing, and rigorous concurrency protection against double bookings.
 
@@ -222,7 +224,7 @@ Connection strings are kept strictly separate from production code:
   ```json
   {
     "ConnectionStrings": {
-      "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=BookingManagementDb;Trusted_Connection=True;TrustServerCertificate=True;"
+      "DefaultConnection": "Server=(localdb)\MSSQLLocalDB;Database=BookingManagementDb;Trusted_Connection=True;TrustServerCertificate=True;"
     }
   }
   ```
@@ -292,21 +294,37 @@ cd Booking-Management-Service
 dotnet restore
 ```
 
-### 2. Update Database Schema
-```bash
-dotnet ef database update --project "OOKING MANAGEMENT SERVICE" --startup-project "OOKING MANAGEMENT SERVICE"
+### 2. Configure the Database
+The development connection string in `BookingManagementService/appsettings.Development.json` points to SQL Server LocalDB:
 ```
+Server=(localdb)\MSSQLLocalDB;Database=BookingManagementDb;Trusted_Connection=True;TrustServerCertificate=True;
+```
+On macOS/Linux (no LocalDB), run SQL Server in Docker and override the connection string with an environment variable:
+```bash
+docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=<your-password>" -p 1433:1433 -d mcr.microsoft.com/mssql/server:2022-latest
+export ConnectionStrings__DefaultConnection="Server=localhost,1433;Database=BookingManagementDb;User Id=sa;Password=<your-password>;TrustServerCertificate=True;"
+```
+See `appsettings.example.json` for more examples.
 
-### 3. Run Application
+### 3. Run the API
 ```bash
-cd "OOKING MANAGEMENT SERVICE"
-dotnet run
+dotnet run --project BookingManagementService
 ```
+In Development the app applies EF Core migrations on startup, so the database is created automatically.
 API endpoints are served at `http://localhost:5084` and `https://localhost:7098`.
 OpenAPI documentation is available in development mode at `/openapi/v1.json`.
 
-### 4. Run Frontend Dashboard
-Open [`frontend/index.html`](frontend/index.html) in your browser. The frontend automatically connects to the backend with automatic HTTPS/HTTP fallback.
+### 4. Run the Tests
+```bash
+dotnet test
+```
+`BookingServiceTests` use the EF Core InMemory provider and need no database. `BookingConcurrencyTests` run against SQL Server LocalDB.
+
+### 5. Run the Frontend Dashboard
+Open [`frontend/index.html`](frontend/index.html) in your browser while the API is running. It connects to `https://localhost:7098/api` and falls back to `http://localhost:5084/api`.
+
+### Database Diagram
+![ER diagram](docs/erd.png)
 
 ---
 

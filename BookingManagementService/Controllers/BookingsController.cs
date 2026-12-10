@@ -1,6 +1,6 @@
 using BookingManagementService.DTOs;
 using Microsoft.AspNetCore.Mvc;
-using OOKING_MANAGEMENT_SERVICE.Interface;
+using BookingManagementService.Interfaces;
 
 namespace BookingManagementService.Controllers;
 
